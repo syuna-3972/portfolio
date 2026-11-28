@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 64px 20px;
+      text-align: center;
+    }
+    header h1 { font-size: 2rem; margin-bottom: 10px; }
+    header p { opacity: 0.92; max-width: 600px; margin: 0 auto 24px; }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    nav a:hover { background: rgba(255,255,255,0.18); }
+    main { max-width: 880px; margin: 40px auto; padding: 0 20px; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+    }
+    h2 { font-size: 1.35rem; margin-bottom: 16px; color: var(--accent); }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .filter-bar { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .work-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .work-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    }
+    .work-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .work-card p { font-size: 0.9rem; color: var(--muted); }
+    .msg-box {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--text);
+      font-size: 0.95rem;
+      display: none;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      margin-top: 12px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 24px 16px 48px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Portfolio</h1>
+    <p>自己紹介と制作物をまとめたポートフォリオサイトです。HTML・CSS・JavaScriptで作成しました。</p>
+    <nav>
+      <a href="#about">自己紹介</a>
+      <a href="#works">制作物</a>
+      <a href="#message">メッセージ</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>自己紹介</h2>
+      <p>大学でWeb開発やプログラミングを学んでいます。分かりやすく使いやすい画面づくりを意識して制作に取り組んでいます。</p>
+      <div class="skills">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+      </div>
+    </section>
+
+    <section id="works">
+      <h2>作品一覧</h2>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">すべて</button>
+        <button class="filter-btn" data-filter="web">Web制作</button>
+        <button class="filter-btn" data-filter="js">JavaScript</button>
+      </div>
+      <div class="grid" id="worksGrid">
+        <div class="work-card" data-category="js">
+          <h3>診断アプリ</h3>
+          <p>入力に応じて結果を表示するインタラクティブなWeb機能を作成しました。</p>
+        </div>
+        <div class="work-card" data-category="web">
+          <h3>ポートフォリオサイト</h3>
+          <p>自己紹介と制作物を整理し、見やすいレイアウトにまとめました。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="message">
+      <h2>ひとことメッセージ</h2>
+      <p>ご覧いただきありがとうございます！ボタンを押すとランダムに応援メッセージを表示します。</p>
+      <button class="primary" id="msgBtn">メッセージを表示</button>
+      <div class="msg-box" id="msgBox"></div>
+    </section>
+  </main>
+
+  <footer>© 2026 My Portfolio</footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".work-card");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const category = btn.dataset.filter;
+        cards.forEach((card) => {
+          const match = category === "all" || card.dataset.category === category;
+          card.style.display = match ? "block" : "none";
+        });
+      });
+    });
+
+    const messages = [
+      "ここまでよく頑張りました！最後まで応援しています。",
+      "シンプルで見やすい構成を意識して仕上げました。",
+      "これからも新しい機能やデザインに挑戦していきます！"
+    ];
+    const msgBtn = document.getElementById("msgBtn");
+    const msgBox = document.getElementById("msgBox");
+
+    msgBtn.addEventListener("click", () => {
+      const idx = Math.floor(Math.random() * messages.length);
+      msgBox.textContent = messages[idx];
+      msgBox.style.display = "block";
+    });
+  </script>
+</body>
+</html>
